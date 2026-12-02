@@ -56,6 +56,6 @@ Uncomment to see a tiny breakpoint indicator on the bottom right of the viewport
     }
 }
 
-// body {
-//     @include bp-viz();
-// }
+body {
+    @include bp-viz();
+}

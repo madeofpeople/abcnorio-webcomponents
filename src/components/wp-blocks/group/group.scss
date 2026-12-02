@@ -1,22 +1,6 @@
 @use "@tokens/mixins/ui";
 @use '@tokens/breakpoints';
 
-.prefooter > .wp-block-group {
-	box-sizing: border-box;
-	padding: 2rem;
-	margin: 0 auto;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-evenly;
-	gap: 0;
-
-	> div {
-		min-width: 0;
-		flex: 1;
-		padding: 1rem;
-	}
-}
-
 .wp-block-group {
 	
 	ul {
@@ -81,8 +65,8 @@
 
 .wp-block-group.is-layout-flex {
 	display: flex;
-	flex-direction: row;
-	align-items: flex-start;
+	/* stack vertically at base breakpoint */
+	flex-direction: column;
 	flex-wrap: wrap;
 	gap: 2rem;
 
@@ -97,11 +81,15 @@
 
 	&.is-vertical {
 		flex-direction: column;
-		align-items: flex-start;
 	}
 
 	&.is-content-justification-left { justify-content: flex-start; }
 	&.is-content-justification-center { justify-content: center; }
 	&.is-content-justification-right { justify-content: flex-end; }
 	&.is-content-justification-space-between { justify-content: space-between; }
+
+	@media (min-width: breakpoints.get(sm)) {
+		flex-direction: row;
+		align-items: flex-start;
+	}
 }
