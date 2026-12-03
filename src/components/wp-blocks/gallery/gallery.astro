@@ -34,6 +34,8 @@ const isPagedGrid = resolvedVariant === 'paged-grid';
 const isMasonry = resolvedVariant === 'masonry';
 const usesBlaze = !isPagedGrid && !isMasonry;
 const navigationMode = 'page';
+const requestedMasonryColumns = Number.parseInt(String(attributes?.masonryColumns ?? 4), 10);
+const masonryColumns = requestedMasonryColumns === 3 ? 3 : 4;
 const parsedItemsPerPage = Number.parseInt(String(attributes?.itemsPerPage ?? 8), 10) || 8;
 const itemsPerPage = Math.min(24, Math.max(8, parsedItemsPerPage));
 const extraClasses = String(attributes?.className || '')
@@ -48,6 +50,7 @@ const galleryClass = [
   'gallery',
   usesBlaze && 'blaze-slider',
   `gallery--${resolvedVariant}`,
+  isMasonry && masonryColumns === 3 && 'gallery--masonry-columns-3',
   `gallery--nav-${navigationMode}`,
   additionalClasses,
   ...classes,
