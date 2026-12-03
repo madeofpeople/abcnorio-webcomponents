@@ -126,6 +126,14 @@ gallery-listing.gallery {
         column-count: 4;
       }
     }
+
+    &.gallery--masonry-columns-3 {
+      @media (min-width: breakpoints.get(sm)) {
+        .images {
+          column-count: 3;
+        }
+      }
+    }
   }
 
   &.blaze-slider {

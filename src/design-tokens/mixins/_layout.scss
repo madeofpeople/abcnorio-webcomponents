@@ -86,8 +86,14 @@
     }
 
     > aside.prefooter {
+      background-color: var(--color-gray-1);
       order: 4;
+      margin: 0 -2rem;
+      padding: 3rem 2rem 3rem 3rem;
       grid-column: 1 / 12;
+      h2 {
+        color: var(--color-gray-6);
+      }
     }
 
   }
